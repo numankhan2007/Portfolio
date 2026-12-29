@@ -1,0 +1,131 @@
+@font-face {
+  font-family: 'Tempting';
+  src: local('Tempting'), local('Tempting Script'), local('Tempting Regular');
+  font-display: swap;
+}
+
+:root {
+  color-scheme: dark;
+
+  /* Dark Monograph — Obsidian · Brushed Champagne · Liquid Platinum */
+  --void: #070709;
+  --jet: #0a0a0d;
+  --obsidian: #121216;
+  --surface: rgba(18, 18, 22, 0.56);
+  --surface-strong: rgba(15, 15, 19, 0.86);
+  --surface-solid: #111115;
+
+  --accent-deep: #9c7c4c;
+  --accent: #d6b889;
+  --accent-bright: #ebd7b3;
+  --accent-soft: rgba(214, 184, 137, 0.14);
+
+  --secondary: #cfd4dc;
+  --secondary-soft: rgba(207, 212, 220, 0.14);
+
+  --ink: #f4f0e8;
+  --ink-soft: #c9c3b8;
+  --ink-muted: #938e84;
+  --hairline: rgba(244, 240, 232, 0.11);
+  --hairline-strong: rgba(244, 240, 232, 0.22);
+
+  --glass-grad-1: rgba(255, 252, 245, 0.07);
+  --glass-grad-2: rgba(18, 18, 22, 0.44);
+  --glass-grad-3: rgba(10, 10, 13, 0.6);
+  --glass-edge-top: rgba(255, 252, 245, 0.26);
+  --glass-edge-bot: rgba(0, 0, 0, 0.48);
+  --glass-border: rgba(244, 240, 232, 0.12);
+  --glass-shadow: rgba(0, 0, 0, 0.46);
+  --glass-sheen: rgba(255, 248, 235, 0.12);
+  --glass-ring-1: rgba(255, 252, 245, 0.34);
+  --glass-ring-2: rgba(214, 184, 137, 0.18);
+  --glass-ring-3: rgba(207, 212, 220, 0.14);
+
+  --vignette-warm: rgba(214, 184, 137, 0.08);
+  --vignette-cool: rgba(207, 212, 220, 0.055);
+  --vignette-edge: rgba(4, 4, 6, 0.78);
+
+  --btn-primary-bg: #f4f0e8;
+  --btn-primary-fg: #070709;
+  --btn-primary-hover: #ebd7b3;
+
+  --dialog-bg: rgba(11, 11, 15, 0.96);
+  --dialog-backdrop: rgba(4, 4, 6, 0.8);
+  --media-bg: #08080b;
+  --ring-stroke: rgba(244, 240, 232, 0.16);
+  --watermark: rgba(244, 240, 232, 0.032);
+
+  /* Typography */
+  --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-script: 'Tempting', 'Great Vibes', cursive;
+
+  /* Fluid sizing */
+  --space-gutter: clamp(1.25rem, 4vw, 4rem);
+  --content-max: 1380px;
+  --radius-pill: 999px;
+  --radius-glass: 22px;
+  --radius-card: 18px;
+
+  --in-oklab: ;
+  --in-oklch: ;
+  --ease-optical: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Light Monograph — Warm Alabaster Paper · Burnished Bronze · Architectural Slate */
+:root[data-theme='light'] {
+  color-scheme: light;
+
+  --void: #f4f0e8;
+  --jet: #ede7db;
+  --obsidian: #e5dfd2;
+  --surface: rgba(255, 252, 247, 0.62);
+  --surface-strong: rgba(252, 249, 242, 0.92);
+  --surface-solid: #ece6da;
+
+  --accent-deep: #6b4622;
+  --accent: #8a5e34;
+  --accent-bright: #754d27;
+  --accent-soft: rgba(138, 94, 52, 0.11);
+
+  --secondary: #39404a;
+  --secondary-soft: rgba(57, 64, 74, 0.1);
+
+  --ink: #161513;
+  --ink-soft: #47433c;
+  --ink-muted: #696359;
+  --hairline: rgba(22, 21, 19, 0.12);
+  --hairline-strong: rgba(22, 21, 19, 0.24);
+
+  --glass-grad-1: rgba(255, 255, 255, 0.64);
+  --glass-grad-2: rgba(247, 242, 234, 0.5);
+  --glass-grad-3: rgba(235, 228, 216, 0.58);
+  --glass-edge-top: rgba(255, 255, 255, 0.9);
+  --glass-edge-bot: rgba(22, 21, 19, 0.08);
+  --glass-border: rgba(22, 21, 19, 0.12);
+  --glass-shadow: rgba(45, 36, 24, 0.12);
+  --glass-sheen: rgba(255, 255, 255, 0.55);
+  --glass-ring-1: rgba(255, 255, 255, 0.85);
+  --glass-ring-2: rgba(138, 94, 52, 0.22);
+  --glass-ring-3: rgba(57, 64, 74, 0.16);
+
+  --vignette-warm: rgba(138, 94, 52, 0.075);
+  --vignette-cool: rgba(57, 64, 74, 0.045);
+  --vignette-edge: rgba(224, 216, 200, 0.42);
+
+  --btn-primary-bg: #161513;
+  --btn-primary-fg: #f4f0e8;
+  --btn-primary-hover: #754d27;
+
+  --dialog-bg: rgba(248, 244, 236, 0.97);
+  --dialog-backdrop: rgba(22, 21, 19, 0.42);
+  --media-bg: #e7e1d5;
+  --ring-stroke: rgba(22, 21, 19, 0.14);
+  --watermark: rgba(22, 21, 19, 0.036);
+}
+
+@supports (background: linear-gradient(in oklab, white, black)) {
+  :root {
+    --in-oklab: in oklab;
+    --in-oklch: in oklch;
+  }
+}

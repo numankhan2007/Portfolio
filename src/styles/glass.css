@@ -1,0 +1,157 @@
+/* Dual-theme optical crystal surfaces — clean edge-bending Snell refraction */
+
+.liquid-glass {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(
+    155deg var(--in-oklab),
+    var(--glass-grad-1) 0%,
+    var(--glass-grad-2) 52%,
+    var(--glass-grad-3) 100%
+  );
+  border: 1px solid var(--glass-border);
+  box-shadow:
+    inset 0 1px 0 var(--glass-edge-top),
+    inset 0 -1px 0 var(--glass-edge-bot),
+    0 20px 52px var(--glass-shadow);
+  backdrop-filter: blur(14px) saturate(118%);
+  -webkit-backdrop-filter: blur(14px) saturate(118%);
+}
+
+.liquid-glass::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(
+    120% 90% at var(--lx, 24%) var(--ly, 0%),
+    var(--glass-sheen) 0%,
+    var(--accent-soft) 36%,
+    transparent 68%
+  );
+  opacity: 0.72;
+}
+
+.liquid-glass::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  padding: 1px;
+  background: linear-gradient(
+    140deg var(--in-oklab),
+    var(--glass-ring-1) 0%,
+    var(--glass-ring-2) 28%,
+    transparent 56%,
+    var(--glass-ring-3) 100%
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}
+
+html.svg-refract .liquid-glass--nav {
+  backdrop-filter: url(#optical-bevel-nav) blur(6px) brightness(1.04) saturate(112%);
+  -webkit-backdrop-filter: blur(14px) saturate(118%);
+}
+
+html.svg-refract .liquid-glass--panel {
+  backdrop-filter: url(#optical-bevel-panel) blur(8px) brightness(1.02) saturate(110%);
+  -webkit-backdrop-filter: blur(14px) saturate(116%);
+}
+
+html.svg-refract .liquid-glass--pill {
+  backdrop-filter: url(#optical-bevel-pill) blur(4px) brightness(1.05) saturate(114%);
+  -webkit-backdrop-filter: blur(12px) saturate(116%);
+}
+
+/* Precision Optical Glass Loupe — glides cleanly on artwork hover */
+.liquid-lens {
+  position: fixed;
+  width: 152px;
+  height: 152px;
+  border-radius: 50%;
+  left: 0;
+  top: 0;
+  z-index: 65;
+  pointer-events: none;
+  transform: translate3d(-400px, -400px, 0) scale(0.76);
+  opacity: 0;
+  transition: opacity 0.24s var(--ease-optical), transform 0.08s linear;
+  background: radial-gradient(
+    circle at 32% 26%,
+    rgba(255, 255, 255, 0.2) 0%,
+    rgba(255, 255, 255, 0.02) 48%,
+    var(--accent-soft) 84%,
+    rgba(255, 255, 255, 0.16) 100%
+  );
+  border: 1px solid var(--hairline-strong);
+  box-shadow:
+    inset 0 2px 5px rgba(255, 255, 255, 0.36),
+    inset 0 -6px 16px var(--glass-shadow),
+    0 18px 44px var(--glass-shadow);
+  backdrop-filter: contrast(1.05) brightness(1.06);
+  -webkit-backdrop-filter: contrast(1.05) brightness(1.06);
+}
+
+.liquid-lens.is-visible {
+  opacity: 1;
+}
+
+html.svg-refract .liquid-lens {
+  backdrop-filter: url(#optical-loupe) contrast(1.06) brightness(1.06) saturate(106%);
+}
+
+.opt-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  padding: 0.86rem 1.65rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  transition:
+    transform 0.28s var(--ease-optical),
+    box-shadow 0.28s var(--ease-optical),
+    border-color 0.25s ease,
+    background-color 0.25s ease,
+    color 0.25s ease;
+}
+
+.opt-btn:hover {
+  transform: translateY(-2px);
+}
+
+.opt-btn--primary {
+  background: var(--btn-primary-bg);
+  color: var(--btn-primary-fg);
+  border: 1px solid var(--btn-primary-bg);
+  box-shadow: 0 14px 36px var(--glass-shadow);
+}
+
+.opt-btn--primary:hover {
+  background: var(--btn-primary-hover);
+  border-color: var(--btn-primary-hover);
+  color: var(--btn-primary-fg);
+}
+
+.opt-btn--ghost {
+  color: var(--ink);
+}
+
+.opt-btn--ghost:hover {
+  border-color: var(--accent);
+  color: var(--accent-bright);
+}
+
+@media (max-width: 760px) {
+  .liquid-lens {
+    display: none;
+  }
+}

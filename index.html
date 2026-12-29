@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#070709" id="meta-theme-color" />
+    <title>Numan Khan — Full-Stack Developer</title>
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23070709' stroke='%23d6b889' stroke-width='2.5'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='Georgia,serif' font-style='italic' font-size='24' fill='%23f4f0e8'%3ENK%3C/text%3E%3C/svg%3E"
+    />
+    <meta
+      name="description"
+      content="Portfolio of Numan Khan M — 3rd-year BCA student, self-taught full-stack web developer, Linux enthusiast, and open-source contributor from Villupuram, India."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Inter:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      try {
+        var saved = localStorage.getItem('nk-theme');
+        if (saved === 'light' || saved === 'dark') {
+          document.documentElement.setAttribute('data-theme', saved);
+          document.documentElement.style.colorScheme = saved;
+          var mt = document.getElementById('meta-theme-color');
+          if (mt) mt.setAttribute('content', saved === 'light' ? '#f4f0e8' : '#070709');
+        }
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <svg
+      id="optical-defs"
+      width="0"
+      height="0"
+      aria-hidden="true"
+      focusable="false"
+      style="position: fixed; width: 0; height: 0; overflow: hidden; pointer-events: none;"
+    >
+      <defs>
+        <filter id="project-liquid-0" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
+          <feTurbulence type="fractalNoise" baseFrequency="0.014 0.022" numOctaves="2" seed="7" result="noise" />
+          <feDisplacementMap in="SourceGraphic" in2="noise" scale="0" xChannelSelector="R" yChannelSelector="G" />
+        </filter>
+        <filter id="project-liquid-1" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
+          <feTurbulence type="fractalNoise" baseFrequency="0.016 0.019" numOctaves="2" seed="19" result="noise" />
+          <feDisplacementMap in="SourceGraphic" in2="noise" scale="0" xChannelSelector="R" yChannelSelector="G" />
+        </filter>
+        <filter id="project-liquid-2" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
+          <feTurbulence type="fractalNoise" baseFrequency="0.012 0.025" numOctaves="2" seed="31" result="noise" />
+          <feDisplacementMap in="SourceGraphic" in2="noise" scale="0" xChannelSelector="R" yChannelSelector="G" />
+        </filter>
+      </defs>
+    </svg>
+
+    <canvas id="webgl-cosmos" aria-hidden="true"></canvas>
+    <div id="app"></div>
+    <canvas id="wave-transition-canvas" aria-hidden="true"></canvas>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
