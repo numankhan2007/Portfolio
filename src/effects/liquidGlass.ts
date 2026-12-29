@@ -226,8 +226,10 @@ export function initLiquidGlass(): () => void {
     const filter = document.getElementById(`project-liquid-${idx}`);
     const disp = filter?.querySelector('feDisplacementMap');
     const turb = filter?.querySelector('feTurbulence');
-    const img = box.querySelector('img');
-    if (!disp || !turb || !img) return;
+    const imgs = Array.from(box.querySelectorAll('img'));
+    if (!disp || !turb || imgs.length === 0) return;
+
+    const setImgFilter = (val: string) => imgs.forEach((im) => { im.style.filter = val; });
 
     let currentScale = 0;
     let targetScale = 0;
@@ -243,11 +245,11 @@ export function initLiquidGlass(): () => void {
       turb.setAttribute('baseFrequency', `${bfX.toFixed(4)} ${bfY.toFixed(4)}`);
 
       if (Math.abs(targetScale - currentScale) > 0.15 || targetScale > 0.2) {
-        if (!img.style.filter) img.style.filter = `url(#project-liquid-${idx})`;
+        if (!imgs[0].style.filter) setImgFilter(`url(#project-liquid-${idx})`);
         anim = requestAnimationFrame(step);
       } else {
         disp.setAttribute('scale', '0');
-        img.style.filter = '';
+        setImgFilter('');
         anim = 0;
       }
     };
@@ -258,7 +260,7 @@ export function initLiquidGlass(): () => void {
 
     const onEnter = () => {
       targetScale = 16;
-      img.style.filter = `url(#project-liquid-${idx})`;
+      setImgFilter(`url(#project-liquid-${idx})`);
       kick();
     };
     const onMove = (e: PointerEvent) => {

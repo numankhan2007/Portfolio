@@ -8,6 +8,7 @@ export interface Project {
   stack: string[];
   repoUrl: string;
   artwork: string;
+  artworkLight: string;
   stages?: string[];
   accent: 'cyan' | 'amethyst';
 }
@@ -105,6 +106,7 @@ export const projects: Project[] = [
     stack: ['Python', 'FastAPI', 'PostgreSQL', 'Redis', 'JavaScript', 'JWT', 'SMTP'],
     repoUrl: 'https://github.com/numankhan2007/UNIMART',
     artwork: './assets/project-unimart.jpg',
+    artworkLight: './assets/project-unimart-light.jpg',
     stages: ['Pending', 'Confirmed', 'Completed', 'Cancelled'],
     accent: 'cyan',
   },
@@ -124,6 +126,7 @@ export const projects: Project[] = [
     stack: ['FastAPI', 'PostgreSQL', 'JavaScript', 'JWT', 'Recharts', 'bcrypt'],
     repoUrl: 'https://github.com/numankhan2007/CareerOS',
     artwork: './assets/project-careeros.jpg',
+    artworkLight: './assets/project-careeros-light.jpg',
     stages: ['Not Applied', 'Applied', 'Interview', 'Rejected', 'Selected'],
     accent: 'amethyst',
   },
@@ -142,6 +145,7 @@ export const projects: Project[] = [
     stack: ['JavaScript', 'Node.js', 'REST APIs', 'Encryption'],
     repoUrl: 'https://github.com/numankhan2007/ShareNova',
     artwork: './assets/project-sharenova.jpg',
+    artworkLight: './assets/project-sharenova-light.jpg',
     accent: 'cyan',
   },
 ];

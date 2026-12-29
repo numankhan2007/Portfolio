@@ -131,13 +131,13 @@ export function initScrollChoreography(opts: ScrollChoreographyOptions): ScrollC
     wtPlanes.forEach((plane, idx) => {
       const center = (idx + 0.5) / wtPlanes.length;
       const dist = progress - center;
-      // Zoom smoothly from deep background (-1200px) through crisp focus (0px) past camera (+720px)
+      // Zoom smoothly from deep background through crisp 100%-opacity focus plateau past camera
       const z = dist * 2400;
       const absD = Math.abs(dist);
-      const opacity = Math.max(0, 1 - absD * 4.4);
-      const scale = Math.max(0.55, 1 + dist * 0.65);
+      const opacity = Math.max(0, Math.min(1, 1 - Math.max(0, absD - 0.045) * 8.2));
+      const scale = Math.max(0.6, 1 + dist * 0.58);
 
-      plane.style.transform = `translate3d(0, ${(dist * -40).toFixed(1)}px, ${z.toFixed(1)}px) scale(${scale.toFixed(3)})`;
+      plane.style.transform = `translate3d(0, ${(dist * -36).toFixed(1)}px, ${z.toFixed(1)}px) scale(${scale.toFixed(3)})`;
       plane.style.opacity = opacity.toFixed(3);
       plane.style.visibility = opacity < 0.02 ? 'hidden' : 'visible';
     });

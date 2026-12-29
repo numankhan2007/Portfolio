@@ -56,10 +56,10 @@ export function initShapeMorph(): ShapeMorphController {
 
   const renderPaths = () => {
     const morphWave = Math.sin(phase * 0.45) * 0.5 + 0.5;
-    const lobeA = 14 + morphWave * 24;
-    const lobeB = 10 + (1 - morphWave) * 18;
-    outer.setAttribute('d', buildHarmonicBlobPath(200, 200, 146, 16, phase, lobeA, lobeB, 3, 5));
-    inner.setAttribute('d', buildHarmonicBlobPath(200, 200, 118, 14, -phase * 1.15, 16, 12, 4, 6));
+    const lobeA = 10 + morphWave * 16;
+    const lobeB = 7 + (1 - morphWave) * 11;
+    outer.setAttribute('d', buildHarmonicBlobPath(200, 200, 158, 16, phase, lobeA, lobeB, 3, 5));
+    inner.setAttribute('d', buildHarmonicBlobPath(200, 200, 136, 14, -phase * 1.15, 10, 8, 4, 6));
   };
 
   renderPaths();

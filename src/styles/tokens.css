@@ -12,7 +12,7 @@
   --jet: #0a0a0d;
   --obsidian: #121216;
   --surface: rgba(18, 18, 22, 0.56);
-  --surface-strong: rgba(15, 15, 19, 0.86);
+  --surface-strong: rgba(15, 15, 19, 0.88);
   --surface-solid: #111115;
 
   --accent-deep: #9c7c4c;
@@ -26,34 +26,47 @@
   --ink: #f4f0e8;
   --ink-soft: #c9c3b8;
   --ink-muted: #938e84;
-  --hairline: rgba(244, 240, 232, 0.11);
-  --hairline-strong: rgba(244, 240, 232, 0.22);
+  --hairline: rgba(244, 240, 232, 0.12);
+  --hairline-strong: rgba(244, 240, 232, 0.24);
+  --stroke-ink: rgba(244, 240, 232, 0.34);
 
   --glass-grad-1: rgba(255, 252, 245, 0.07);
-  --glass-grad-2: rgba(18, 18, 22, 0.44);
-  --glass-grad-3: rgba(10, 10, 13, 0.6);
+  --glass-grad-2: rgba(18, 18, 22, 0.54);
+  --glass-grad-3: rgba(10, 10, 13, 0.68);
   --glass-edge-top: rgba(255, 252, 245, 0.26);
   --glass-edge-bot: rgba(0, 0, 0, 0.48);
-  --glass-border: rgba(244, 240, 232, 0.12);
+  --glass-border: rgba(244, 240, 232, 0.13);
   --glass-shadow: rgba(0, 0, 0, 0.46);
-  --glass-sheen: rgba(255, 248, 235, 0.12);
-  --glass-ring-1: rgba(255, 252, 245, 0.34);
-  --glass-ring-2: rgba(214, 184, 137, 0.18);
-  --glass-ring-3: rgba(207, 212, 220, 0.14);
+  --glass-sheen: rgba(255, 248, 235, 0.1);
+  --glass-ring-1: rgba(255, 252, 245, 0.3);
+  --glass-ring-2: rgba(214, 184, 137, 0.16);
+  --glass-ring-3: rgba(207, 212, 220, 0.12);
 
-  --vignette-warm: rgba(214, 184, 137, 0.08);
-  --vignette-cool: rgba(207, 212, 220, 0.055);
+  --vignette-warm: rgba(214, 184, 137, 0.075);
+  --vignette-cool: rgba(207, 212, 220, 0.05);
   --vignette-edge: rgba(4, 4, 6, 0.78);
 
   --btn-primary-bg: #f4f0e8;
   --btn-primary-fg: #070709;
   --btn-primary-hover: #ebd7b3;
 
-  --dialog-bg: rgba(11, 11, 15, 0.96);
-  --dialog-backdrop: rgba(4, 4, 6, 0.8);
+  --chip-bg: rgba(214, 184, 137, 0.1);
+  --chip-border: rgba(244, 240, 232, 0.18);
+  --stage-bg: rgba(18, 18, 22, 0.62);
+  --cert-shade: linear-gradient(180deg, transparent 48%, rgba(7, 7, 9, 0.9) 100%);
+  --cert-cat-ink: #ebd7b3;
+  --cert-title-ink: #f4f0e8;
+  --morph-fill-mid: rgba(18, 18, 22, 0.28);
+  --morph-fill-edge: rgba(7, 7, 9, 0.85);
+  --dot-idle-bg: #121216;
+  --header-fade: rgba(7, 7, 9, 0.88);
+
+  --dialog-bg: rgba(11, 11, 15, 0.97);
+  --dialog-head-bg: rgba(18, 18, 22, 0.65);
+  --dialog-backdrop: rgba(4, 4, 6, 0.82);
   --media-bg: #08080b;
   --ring-stroke: rgba(244, 240, 232, 0.16);
-  --watermark: rgba(244, 240, 232, 0.032);
+  --watermark: rgba(244, 240, 232, 0.035);
 
   /* Typography */
   --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
@@ -71,56 +84,70 @@
   --ease-optical: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* Light Monograph — Warm Alabaster Paper · Burnished Bronze · Architectural Slate */
+/* Light Monograph — Crisp Porcelain Ivory · Pure White Cards · Antique Bronze · Carbon Ink */
 :root[data-theme='light'] {
   color-scheme: light;
 
-  --void: #f4f0e8;
-  --jet: #ede7db;
-  --obsidian: #e5dfd2;
-  --surface: rgba(255, 252, 247, 0.62);
-  --surface-strong: rgba(252, 249, 242, 0.92);
-  --surface-solid: #ece6da;
+  --void: #f8f6f1;
+  --jet: #f2eee6;
+  --obsidian: #eae4d9;
+  --surface: rgba(255, 255, 255, 0.92);
+  --surface-strong: rgba(255, 255, 255, 0.96);
+  --surface-solid: #ffffff;
 
-  --accent-deep: #6b4622;
-  --accent: #8a5e34;
-  --accent-bright: #754d27;
-  --accent-soft: rgba(138, 94, 52, 0.11);
+  --accent-deep: #5e3b18;
+  --accent: #7a4f26;
+  --accent-bright: #643e1b;
+  --accent-soft: rgba(122, 79, 38, 0.09);
 
-  --secondary: #39404a;
-  --secondary-soft: rgba(57, 64, 74, 0.1);
+  --secondary: #2e343c;
+  --secondary-soft: rgba(46, 52, 60, 0.08);
 
-  --ink: #161513;
-  --ink-soft: #47433c;
-  --ink-muted: #696359;
-  --hairline: rgba(22, 21, 19, 0.12);
-  --hairline-strong: rgba(22, 21, 19, 0.24);
+  --ink: #141311;
+  --ink-soft: #3c3832;
+  --ink-muted: #5b554c;
+  --hairline: rgba(20, 19, 17, 0.13);
+  --hairline-strong: rgba(20, 19, 17, 0.25);
+  --stroke-ink: rgba(20, 19, 17, 0.36);
 
-  --glass-grad-1: rgba(255, 255, 255, 0.64);
-  --glass-grad-2: rgba(247, 242, 234, 0.5);
-  --glass-grad-3: rgba(235, 228, 216, 0.58);
-  --glass-edge-top: rgba(255, 255, 255, 0.9);
-  --glass-edge-bot: rgba(22, 21, 19, 0.08);
-  --glass-border: rgba(22, 21, 19, 0.12);
-  --glass-shadow: rgba(45, 36, 24, 0.12);
-  --glass-sheen: rgba(255, 255, 255, 0.55);
-  --glass-ring-1: rgba(255, 255, 255, 0.85);
-  --glass-ring-2: rgba(138, 94, 52, 0.22);
-  --glass-ring-3: rgba(57, 64, 74, 0.16);
+  /* Crisp clean frosted porcelain glass — zero muddy beige smear */
+  --glass-grad-1: rgba(255, 255, 255, 0.92);
+  --glass-grad-2: rgba(255, 255, 255, 0.84);
+  --glass-grad-3: rgba(250, 248, 244, 0.88);
+  --glass-edge-top: rgba(255, 255, 255, 1);
+  --glass-edge-bot: rgba(20, 19, 17, 0.06);
+  --glass-border: rgba(20, 19, 17, 0.11);
+  --glass-shadow: rgba(20, 19, 17, 0.075);
+  --glass-sheen: transparent;
+  --glass-ring-1: rgba(255, 255, 255, 0.9);
+  --glass-ring-2: rgba(122, 79, 38, 0.14);
+  --glass-ring-3: rgba(20, 19, 17, 0.07);
 
-  --vignette-warm: rgba(138, 94, 52, 0.075);
-  --vignette-cool: rgba(57, 64, 74, 0.045);
-  --vignette-edge: rgba(224, 216, 200, 0.42);
+  --vignette-warm: rgba(122, 79, 38, 0.032);
+  --vignette-cool: rgba(46, 52, 60, 0.022);
+  --vignette-edge: rgba(230, 224, 212, 0.3);
 
-  --btn-primary-bg: #161513;
-  --btn-primary-fg: #f4f0e8;
-  --btn-primary-hover: #754d27;
+  --btn-primary-bg: #141311;
+  --btn-primary-fg: #faf8f4;
+  --btn-primary-hover: #643e1b;
 
-  --dialog-bg: rgba(248, 244, 236, 0.97);
-  --dialog-backdrop: rgba(22, 21, 19, 0.42);
-  --media-bg: #e7e1d5;
-  --ring-stroke: rgba(22, 21, 19, 0.14);
-  --watermark: rgba(22, 21, 19, 0.036);
+  --chip-bg: #ffffff;
+  --chip-border: rgba(20, 19, 17, 0.16);
+  --stage-bg: #ffffff;
+  --cert-shade: linear-gradient(180deg, transparent 38%, rgba(252, 250, 246, 0.96) 72%, #ffffff 100%);
+  --cert-cat-ink: #7a4f26;
+  --cert-title-ink: #141311;
+  --morph-fill-mid: rgba(255, 255, 255, 0.65);
+  --morph-fill-edge: rgba(248, 246, 241, 0.9);
+  --dot-idle-bg: #f8f6f1;
+  --header-fade: rgba(248, 246, 241, 0.92);
+
+  --dialog-bg: #faf8f4;
+  --dialog-head-bg: #faf8f4;
+  --dialog-backdrop: rgba(20, 19, 17, 0.38);
+  --media-bg: #f0ece4;
+  --ring-stroke: rgba(20, 19, 17, 0.15);
+  --watermark: rgba(20, 19, 17, 0.045);
 }
 
 @supports (background: linear-gradient(in oklab, white, black)) {

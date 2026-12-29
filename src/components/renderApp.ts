@@ -35,7 +35,14 @@ export function renderApp(): string {
         <div class="project-row ${idx % 2 === 1 ? 'project-row--flip' : ''}">
           <div class="project-media" data-liquid-media="${idx}">
             <img
+              class="project-img project-img--dark"
               src="${proj.artwork}"
+              alt="${escapeHtml(proj.name)} — ${escapeHtml(proj.tagline)}"
+              decoding="async"
+            />
+            <img
+              class="project-img project-img--light"
+              src="${proj.artworkLight}"
               alt="${escapeHtml(proj.name)} — ${escapeHtml(proj.tagline)}"
               decoding="async"
             />
@@ -50,9 +57,9 @@ export function renderApp(): string {
                 ? `<div class="project-stages" aria-label="Workflow stages">${proj.stages
                     .map(
                       (s, i) =>
-                        `<span class="stage-step">${escapeHtml(s)}</span>${
+                        `<span class="stage-unit"><span class="stage-step">${escapeHtml(s)}</span>${
                           i < proj.stages!.length - 1 ? '<span class="stage-arrow" aria-hidden="true">→</span>' : ''
-                        }`,
+                        }</span>`,
                     )
                     .join('')}</div>`
                 : ''
@@ -320,14 +327,14 @@ export function renderApp(): string {
                     <stop offset="52%" stop-color="var(--accent)" stop-opacity="0.82" />
                     <stop offset="100%" stop-color="var(--secondary)" stop-opacity="0.52" />
                   </linearGradient>
-                  <radialGradient id="morph-fill" cx="40%" cy="35%" r="65%">
-                    <stop offset="0%" stop-color="var(--accent)" stop-opacity="0.14" />
-                    <stop offset="60%" stop-color="var(--obsidian)" stop-opacity="0.28" />
-                    <stop offset="100%" stop-color="var(--void)" stop-opacity="0.85" />
+                  <radialGradient id="morph-fill" cx="42%" cy="38%" r="65%">
+                    <stop offset="0%" stop-color="var(--surface-solid)" stop-opacity="0.72" />
+                    <stop offset="62%" stop-color="var(--morph-fill-mid)" stop-opacity="0.55" />
+                    <stop offset="100%" stop-color="var(--morph-fill-edge)" stop-opacity="0.88" />
                   </radialGradient>
                 </defs>
-                <path id="shape-morph-outer" fill="url(#morph-fill)" stroke="url(#morph-grad)" stroke-width="1.4" />
-                <path id="shape-morph-inner" fill="none" stroke="var(--accent)" stroke-opacity="0.32" stroke-width="1" stroke-dasharray="3 7" />
+                <path id="shape-morph-outer" fill="url(#morph-fill)" stroke="url(#morph-grad)" stroke-width="1.5" />
+                <path id="shape-morph-inner" fill="none" stroke="var(--accent)" stroke-opacity="0.48" stroke-width="1.1" stroke-dasharray="3 6" />
               </svg>
               <div class="morph-content">
                 <span class="morph-content__num tabular">14+</span>
@@ -501,14 +508,17 @@ export function renderApp(): string {
             ${education
               .map(
                 (entry) => `
-              <article class="timeline-item liquid-glass liquid-glass--panel ${entry.isCurrent ? 'is-current' : ''}">
-                <div>
-                  <div class="timeline-item__years tabular">${escapeHtml(entry.years)} · ${escapeHtml(entry.detail)}</div>
-                  <h3 class="timeline-item__program">${escapeHtml(entry.program)}</h3>
-                  <div class="timeline-item__inst">${escapeHtml(entry.institution)}</div>
-                </div>
-                <div class="timeline-item__result tabular">${escapeHtml(entry.result)}</div>
-              </article>`,
+              <div class="timeline-entry ${entry.isCurrent ? 'is-current' : ''}">
+                <span class="timeline-dot" aria-hidden="true"></span>
+                <article class="timeline-item liquid-glass liquid-glass--panel">
+                  <div>
+                    <div class="timeline-item__years tabular">${escapeHtml(entry.years)} · ${escapeHtml(entry.detail)}</div>
+                    <h3 class="timeline-item__program">${escapeHtml(entry.program)}</h3>
+                    <div class="timeline-item__inst">${escapeHtml(entry.institution)}</div>
+                  </div>
+                  <div class="timeline-item__result tabular">${escapeHtml(entry.result)}</div>
+                </article>
+              </div>`,
               )
               .join('')}
           </div>

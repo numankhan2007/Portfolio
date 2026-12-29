@@ -45,9 +45,9 @@ export function runThemeWaveTransition(
   canvas.classList.add('is-running');
 
   const dir = targetTheme === 'light' ? 1 : -1;
-  const baseFill = targetTheme === 'light' ? '#f4f0e8' : '#070709';
-  const crestDeep = targetTheme === 'light' ? 'rgba(229, 221, 206, 0.92)' : 'rgba(20, 20, 25, 0.94)';
-  const crestFoam = targetTheme === 'light' ? 'rgba(138, 94, 52, 0.48)' : 'rgba(214, 184, 137, 0.65)';
+  const baseFill = targetTheme === 'light' ? '#f8f6f1' : '#070709';
+  const crestDeep = targetTheme === 'light' ? 'rgba(232, 226, 214, 0.94)' : 'rgba(20, 20, 25, 0.94)';
+  const crestFoam = targetTheme === 'light' ? 'rgba(122, 79, 38, 0.42)' : 'rgba(214, 184, 137, 0.65)';
   const particlePalette =
     targetTheme === 'light'
       ? ['#ffffff', '#e6d3b5', '#c8a271', '#8a5e34', '#f8f3e8']

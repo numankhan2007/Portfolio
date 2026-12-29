@@ -16,6 +16,7 @@ html {
   scrollbar-width: none;
   -ms-overflow-style: none;
   scroll-behavior: auto;
+  scroll-padding-top: 7.5rem;
   overflow-x: clip;
 }
 

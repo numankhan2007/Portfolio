@@ -54,7 +54,7 @@ const applyThemeState = (mode: ThemeMode) => {
   currentTheme = mode;
   document.documentElement.setAttribute('data-theme', mode);
   document.documentElement.style.colorScheme = mode;
-  if (metaTheme) metaTheme.setAttribute('content', mode === 'light' ? '#f4f0e8' : '#070709');
+  if (metaTheme) metaTheme.setAttribute('content', mode === 'light' ? '#f8f6f1' : '#070709');
   try {
     localStorage.setItem('nk-theme', mode);
   } catch {

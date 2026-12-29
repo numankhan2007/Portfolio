@@ -12,6 +12,7 @@ const DE_FRAGMENT = /* glsl */ `
   uniform sampler2D uSilhouette;
   uniform sampler2D uMask;
   uniform sampler2D uWorld;
+  uniform sampler2D uWorldLight;
   uniform float uTime;
   uniform vec2 uPointer;
   uniform float uVelocity;
@@ -47,13 +48,14 @@ const DE_FRAGMENT = /* glsl */ `
 
     float n1 = noise(uv * 3.4 + vec2(uTime * 0.13, -uTime * 0.08)) - 0.5;
     float n2 = noise(uv * 4.8 - vec2(uTime * 0.1, uTime * 0.11)) - 0.5;
-    vec2 worldDrift = vec2(n1, n2) * 0.038 + (uPointer - 0.5) * 0.034 + liquidOffset * 1.4;
+    vec2 worldDrift = vec2(n1, n2) * 0.036 + (uPointer - 0.5) * 0.032 + liquidOffset * 1.35;
 
-    float ca = uVelocity * 0.0022;
-    vec2 suv = uv + liquidOffset * 0.38;
+    float ca = uVelocity * 0.002;
+    vec2 suv = uv + liquidOffset * 0.36;
 
     float mask = texture2D(uMask, suv).r;
     vec3 rimCol = texture2D(uSilhouette, suv).rgb;
+    float rimLum = dot(rimCol, vec3(0.299, 0.587, 0.114));
 
     vec2 wuv = clamp(uv + worldDrift, 0.0, 1.0);
     vec3 world = texture2D(uWorld, wuv).rgb;
@@ -63,7 +65,6 @@ const DE_FRAGMENT = /* glsl */ `
       world = vec3(mix(world.r, wr, 0.45), world.g, mix(world.b, wb, 0.45));
     }
 
-    float rimLum = dot(rimCol, vec3(0.299, 0.587, 0.114));
     vec3 innerWorld = pow(max(world, vec3(0.0)), vec3(1.12)) * 1.06;
 
     // Dark Monograph: obsidian velvet + brushed champagne & liquid platinum
@@ -74,18 +75,20 @@ const DE_FRAGMENT = /* glsl */ `
     float vig = smoothstep(0.96, 0.28, length((uv - 0.5) * vec2(1.05, 0.85)));
     darkCol *= (0.46 + 0.54 * vig);
 
-    // Light Monograph: warm alabaster paper print + charcoal-bronze ink double exposure
-    vec3 paperBg = vec3(0.953, 0.937, 0.902);
-    float worldLum = dot(world, vec3(0.299, 0.587, 0.114));
-    vec3 bronzeInk = mix(vec3(0.11, 0.1, 0.09), vec3(0.54, 0.37, 0.2), smoothstep(0.15, 0.85, worldLum));
-    vec3 lightInside = mix(paperBg * 0.98, bronzeInk, clamp(0.4 + worldLum * 0.72 - rimLum * 0.18, 0.0, 0.96));
-    vec3 lightOuter = mix(paperBg, vec3(0.86, 0.81, 0.74), worldLum * 0.28);
-    vec3 lightCol = mix(lightOuter, lightInside, mask);
-    lightCol = mix(lightCol, vec3(0.42, 0.28, 0.14), smoothstep(0.28, 0.9, rimLum) * mask * 0.45);
-    lightCol *= mix(0.93, 1.0, vig);
+    // Light Monograph: seamless sunlit porcelain ivory + crisp architectural bronze/crystal sculpture inside silhouette
+    vec3 porcelain = vec3(0.9725, 0.9647, 0.9451); // Exact match #f8f6f1
+    vec3 lightWorld = texture2D(uWorldLight, wuv).rgb;
+    // Slight editorial contrast punch inside the silhouette so brass & clear crystal pop sharply
+    vec3 lightSculpt = pow(max(lightWorld, vec3(0.0)), vec3(1.18)) * 0.96;
+    // Subtle dark charcoal contour tracing along the original rim highlights
+    float crispRim = smoothstep(0.18, 0.88, rimLum);
+    vec3 lightInside = mix(lightSculpt * vec3(0.97, 0.95, 0.92), vec3(0.18, 0.14, 0.10), crispRim * 0.42);
+    // Faint sunlit outer echo bleeding gracefully onto porcelain (no muddy grey box!)
+    vec3 lightOuter = mix(porcelain, lightWorld, 0.09 * (1.0 - mask));
+    vec3 lightCol = mix(lightOuter, lightInside, smoothstep(0.08, 0.92, mask));
 
     vec3 color = mix(darkCol, lightCol, uLightMode) * uReady;
-    color += (hash(uv * 820.0 + fract(uTime)) - 0.5) * 0.016;
+    color += (hash(uv * 820.0 + fract(uTime)) - 0.5) * mix(0.016, 0.006, uLightMode);
 
     gl_FragColor = vec4(color, 1.0);
   }
@@ -120,6 +123,7 @@ export function initDoubleExposure(canvas: HTMLCanvasElement): DoubleExposureCon
     uSilhouette: { value: null as THREE.Texture | null },
     uMask: { value: null as THREE.Texture | null },
     uWorld: { value: null as THREE.Texture | null },
+    uWorldLight: { value: null as THREE.Texture | null },
     uTime: { value: 0 },
     uPointer: { value: new THREE.Vector2(0.55, 0.52) },
     uVelocity: { value: 0 },
@@ -143,9 +147,11 @@ export function initDoubleExposure(canvas: HTMLCanvasElement): DoubleExposureCon
   const texSil = loadTex('./assets/hero-silhouette.jpg');
   const texMask = loadTex('./assets/hero-silhouette-mask.png');
   const texWorld = loadTex('./assets/hero-world.jpg');
+  const texWorldLight = loadTex('./assets/hero-world-light.jpg');
   uniforms.uSilhouette.value = texSil;
   uniforms.uMask.value = texMask;
   uniforms.uWorld.value = texWorld;
+  uniforms.uWorldLight.value = texWorldLight;
 
   const geo = new THREE.PlaneGeometry(2, 2);
   const mat = new THREE.ShaderMaterial({
@@ -192,7 +198,7 @@ export function initDoubleExposure(canvas: HTMLCanvasElement): DoubleExposureCon
     const dt = Math.min(0.05, (ts - lastTs) / 1000);
     lastTs = ts;
 
-    if (loadedCount >= 3 && uniforms.uReady.value < 1) {
+    if (loadedCount >= 4 && uniforms.uReady.value < 1) {
       uniforms.uReady.value = Math.min(1, uniforms.uReady.value + dt * 2.2);
     }
 
@@ -224,6 +230,7 @@ export function initDoubleExposure(canvas: HTMLCanvasElement): DoubleExposureCon
       texSil.dispose();
       texMask.dispose();
       texWorld.dispose();
+      texWorldLight.dispose();
       geo.dispose();
       mat.dispose();
       renderer.dispose();
