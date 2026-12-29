@@ -233,11 +233,23 @@ html.motion-paused .type-cursor {
   .type-cursor {
     animation: none !important;
   }
-  .walkthrough-stage {
+  .story-stage {
     height: auto !important;
   }
-  .walkthrough-sticky {
+  .story-sticky {
     position: relative !important;
     height: auto !important;
+    padding-block: 4rem;
+  }
+  .story-viewport {
+    display: grid !important;
+    gap: 3rem !important;
+  }
+  .story-act {
+    position: relative !important;
+    opacity: 1 !important;
+    clip-path: none !important;
+    transform: none !important;
+    visibility: visible !important;
   }
 }

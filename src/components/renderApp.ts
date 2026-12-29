@@ -280,31 +280,92 @@ export function renderApp(): string {
         </div>
       </section>
 
-      <!-- STORY -->
-      <section class="walkthrough-stage" id="walkthrough" data-chapter="1" aria-label="Philosophy">
-        <div class="walkthrough-sticky">
-          <div class="walkthrough-watermark" aria-hidden="true">Craft</div>
-          <div class="walkthrough-world" id="walkthrough-world">
-            <div class="walkthrough-ring" data-wt-ring="0" aria-hidden="true"></div>
-            <div class="walkthrough-ring walkthrough-ring--inner" data-wt-ring="1" aria-hidden="true"></div>
-            <div class="walkthrough-ring" data-wt-ring="2" aria-hidden="true"></div>
+      <!-- STORY (Architectural Aperture Manifesto Stage) -->
+      <section class="story-stage" id="walkthrough" data-chapter="1" aria-label="Philosophy">
+        <div class="story-sticky">
+          <div class="section-shell story-frame" id="story-frame">
+            <span class="story-corner story-corner--tl" aria-hidden="true"></span>
+            <span class="story-corner story-corner--tr" aria-hidden="true"></span>
+            <span class="story-corner story-corner--bl" aria-hidden="true"></span>
+            <span class="story-corner story-corner--br" aria-hidden="true"></span>
 
-            <div class="walkthrough-plane" data-wt-plane="0">
-              <div class="walkthrough-plane__tag">I · Origin</div>
-              <h2 class="walkthrough-plane__text">Built from <span class="script-accent">scratch</span></h2>
-              <p class="walkthrough-plane__sub">From Villupuram to open-source pull requests — every system crafted line by line on Linux.</p>
+            <div class="story-top-meta">
+              <span class="story-meta-label">Engineering Philosophy</span>
+              <span class="story-meta-count tabular" id="story-counter">01 / 03</span>
             </div>
 
-            <div class="walkthrough-plane" data-wt-plane="1">
-              <div class="walkthrough-plane__tag">II · Architecture</div>
-              <h2 class="walkthrough-plane__text">FastAPI <span class="script-accent">&amp;</span> PostgreSQL</h2>
-              <p class="walkthrough-plane__sub">Identity verification, Redis rate limits, JWT sessions, audit logs, and real-time workflows.</p>
+            <div class="story-rule story-rule--top" aria-hidden="true"></div>
+
+            <div class="story-viewport">
+              <article class="story-act is-active" data-story-act="0">
+                <span class="story-bg-num tabular" aria-hidden="true">01</span>
+                <div class="story-act__body">
+                  <div class="story-act__tag">I · Origin</div>
+                  <h2 class="story-act__title">Built from <span class="script-accent">scratch</span></h2>
+                  <p class="story-act__sub">From Villupuram to open-source pull requests — every system crafted line by line on Linux.</p>
+                  <div class="story-act__foot">
+                    <span>Linux-first</span>
+                    <span class="story-sep" aria-hidden="true">·</span>
+                    <span>Self-taught</span>
+                    <span class="story-sep" aria-hidden="true">·</span>
+                    <span>Production-minded</span>
+                  </div>
+                </div>
+              </article>
+
+              <article class="story-act" data-story-act="1">
+                <span class="story-bg-num tabular" aria-hidden="true">02</span>
+                <div class="story-act__body">
+                  <div class="story-act__tag">II · Architecture</div>
+                  <h2 class="story-act__title">FastAPI <span class="script-accent">&amp;</span> PostgreSQL</h2>
+                  <p class="story-act__sub">Identity verification, Redis rate limits, JWT sessions, audit logs, and real-time workflows.</p>
+                  <div class="story-act__foot">
+                    <span>Security</span>
+                    <span class="story-sep" aria-hidden="true">·</span>
+                    <span>Data Integrity</span>
+                    <span class="story-sep" aria-hidden="true">·</span>
+                    <span>Real-time APIs</span>
+                  </div>
+                </div>
+              </article>
+
+              <article class="story-act" data-story-act="2">
+                <span class="story-bg-num tabular" aria-hidden="true">03</span>
+                <div class="story-act__body">
+                  <div class="story-act__tag">III · Community</div>
+                  <h2 class="story-act__title">Powered by <span class="script-accent">open source</span></h2>
+                  <p class="story-act__sub">Active student member at VGLUG Foundation and DigitalOcean Hacktoberfest 2025 contributor.</p>
+                  <div class="story-act__foot">
+                    <span>VGLUG Foundation</span>
+                    <span class="story-sep" aria-hidden="true">·</span>
+                    <span>Hacktoberfest 2025</span>
+                    <span class="story-sep" aria-hidden="true">·</span>
+                    <span>Code Reviews</span>
+                  </div>
+                </div>
+              </article>
             </div>
 
-            <div class="walkthrough-plane" data-wt-plane="2">
-              <div class="walkthrough-plane__tag">III · Community</div>
-              <h2 class="walkthrough-plane__text">Powered by <span class="script-accent">open source</span></h2>
-              <p class="walkthrough-plane__sub">Active student member at VGLUG Foundation and DigitalOcean Hacktoberfest 2025 contributor.</p>
+            <div class="story-rule story-rule--bottom" aria-hidden="true">
+              <span class="story-rule__fill" id="story-progress-fill"></span>
+            </div>
+
+            <div class="story-bottom-bar">
+              <div class="story-steps" role="tablist" aria-label="Story chapters">
+                <button type="button" class="story-step-btn is-active" data-story-jump="0" role="tab" aria-selected="true">
+                  <span class="tabular">01</span>
+                  <span class="story-step-btn__name">Origin</span>
+                </button>
+                <button type="button" class="story-step-btn" data-story-jump="1" role="tab" aria-selected="false">
+                  <span class="tabular">02</span>
+                  <span class="story-step-btn__name">Architecture</span>
+                </button>
+                <button type="button" class="story-step-btn" data-story-jump="2" role="tab" aria-selected="false">
+                  <span class="tabular">03</span>
+                  <span class="story-step-btn__name">Community</span>
+                </button>
+              </div>
+              <span class="story-coords tabular">Villupuram · IN</span>
             </div>
           </div>
         </div>

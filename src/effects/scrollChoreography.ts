@@ -67,10 +67,30 @@ export function initScrollChoreography(opts: ScrollChoreographyOptions): ScrollC
     });
   }
 
-  // Walkthrough Zoom Z-corridor elements
-  const walkthrough = document.getElementById('walkthrough');
-  const wtPlanes = Array.from(document.querySelectorAll<HTMLElement>('[data-wt-plane]'));
-  const wtRings = Array.from(document.querySelectorAll<HTMLElement>('[data-wt-ring]'));
+  // Architectural Story Stage elements (replaces 3D spinning ring spiral)
+  const storyStage = document.getElementById('walkthrough');
+  const storyFrame = document.getElementById('story-frame');
+  const storyActs = Array.from(document.querySelectorAll<HTMLElement>('[data-story-act]'));
+  const storyBgNums = storyActs.map((a) => a.querySelector<HTMLElement>('.story-bg-num'));
+  const storySteps = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-story-jump]'));
+  const storyFill = document.getElementById('story-progress-fill');
+  const storyCounter = document.getElementById('story-counter');
+
+  // Clickable chapter jump tabs inside Story Stage
+  storySteps.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      if (!storyStage) return;
+      const idx = Number(btn.dataset.storyJump ?? '0');
+      const rect = storyStage.getBoundingClientRect();
+      const stageTop = rect.top + window.scrollY;
+      const scrollable = Math.max(1, rect.height - window.innerHeight);
+      const targetRatio = (idx + 0.5) / Math.max(1, storyActs.length);
+      window.scrollTo({
+        top: stageTop + targetRatio * scrollable,
+        behavior: reducedMotion ? 'auto' : 'smooth',
+      });
+    });
+  });
 
   // Kinetic Rows
   const kineticBand = document.getElementById('kinetic-band');
@@ -89,14 +109,13 @@ export function initScrollChoreography(opts: ScrollChoreographyOptions): ScrollC
     });
   }
 
-  // Smooth lerped scroll state (keeps invisible native scroll silky)
   let smoothScroll = window.scrollY;
   let prevScroll = window.scrollY;
   let velocity = 0;
   let lastChapter = 0;
   let userPinnedMorph = false;
+  let lastStoryAct = -1;
 
-  // If user manually clicks a morph chip, respect it temporarily until they scroll far
   document.querySelectorAll<HTMLButtonElement>('[data-morph-shape]').forEach((btn) => {
     btn.addEventListener('click', () => {
       userPinnedMorph = true;
@@ -106,40 +125,97 @@ export function initScrollChoreography(opts: ScrollChoreographyOptions): ScrollC
     });
   });
 
-  const updateWalkthrough = (scrollY: number) => {
-    if (!walkthrough || reducedMotion) {
-      wtPlanes.forEach((p) => {
-        p.style.position = 'relative';
-        p.style.opacity = '1';
-        p.style.transform = 'none';
+  const updateStoryStage = (scrollY: number) => {
+    if (!storyStage || reducedMotion) {
+      storyActs.forEach((a) => {
+        a.style.position = 'relative';
+        a.style.opacity = '1';
+        a.style.clipPath = 'none';
+        a.style.transform = 'none';
+        a.style.visibility = 'visible';
       });
       return;
     }
 
-    const rect = walkthrough.getBoundingClientRect();
+    const rect = storyStage.getBoundingClientRect();
     const scrollable = Math.max(1, rect.height - window.innerHeight);
     const raw = (scrollY - (rect.top + window.scrollY)) / scrollable;
     const progress = Math.max(0, Math.min(1, raw));
 
-    wtRings.forEach((ring, i) => {
-      const z = ((progress * 1800 + i * 520) % 1560) - 960;
-      const alpha = z > 320 ? Math.max(0, 1 - (z - 320) / 260) : Math.max(0.08, (z + 960) / 1100);
-      ring.style.transform = `translate3d(0, 0, ${z.toFixed(1)}px) rotate(${(progress * 90 + i * 40).toFixed(1)}deg)`;
-      ring.style.opacity = `${Math.min(0.62, alpha * 0.6).toFixed(2)}`;
-    });
+    if (storyFill) {
+      storyFill.style.width = `${(progress * 100).toFixed(2)}%`;
+    }
+    if (storyFrame) {
+      // Subtle viewfinder bracket opening across the 3 acts
+      const breathe = Math.sin(progress * Math.PI);
+      storyFrame.style.setProperty('--aperture', breathe.toFixed(3));
+    }
 
-    wtPlanes.forEach((plane, idx) => {
-      const center = (idx + 0.5) / wtPlanes.length;
-      const dist = progress - center;
-      // Zoom smoothly from deep background through crisp 100%-opacity focus plateau past camera
-      const z = dist * 2400;
-      const absD = Math.abs(dist);
-      const opacity = Math.max(0, Math.min(1, 1 - Math.max(0, absD - 0.045) * 8.2));
-      const scale = Math.max(0.6, 1 + dist * 0.58);
+    const count = Math.max(1, storyActs.length);
+    const actFloat = progress * count;
+    const activeAct = Math.min(count - 1, Math.floor(actFloat));
 
-      plane.style.transform = `translate3d(0, ${(dist * -36).toFixed(1)}px, ${z.toFixed(1)}px) scale(${scale.toFixed(3)})`;
-      plane.style.opacity = opacity.toFixed(3);
-      plane.style.visibility = opacity < 0.02 ? 'hidden' : 'visible';
+    if (activeAct !== lastStoryAct) {
+      lastStoryAct = activeAct;
+      if (storyCounter) {
+        storyCounter.textContent = `${String(activeAct + 1).padStart(2, '0')} / ${String(count).padStart(2, '0')}`;
+      }
+      storySteps.forEach((btn, i) => {
+        const isCurrent = i === activeAct;
+        btn.classList.toggle('is-active', isCurrent);
+        btn.setAttribute('aria-selected', isCurrent ? 'true' : 'false');
+      });
+      storyActs.forEach((a, i) => a.classList.toggle('is-active', i === activeAct));
+    }
+
+    // Crisp horizontal-parallax + curtain clip-path reveal per act (zero ghost overlap!)
+    storyActs.forEach((act, idx) => {
+      const start = idx / count;
+      const end = (idx + 1) / count;
+      const span = end - start;
+      const local = (progress - start) / span; // 0 → 1 inside this act
+
+      // Clamp active bands so only one act renders cleanly at focus
+      let opacity = 0;
+      let yShift = 0;
+      let clipTop = 0;
+      let clipBottom = 0;
+
+      if (local >= -0.02 && local <= 1.02) {
+        if (idx === 0 && progress <= start + 0.16) {
+          opacity = 1;
+          yShift = 0;
+        } else if (idx === count - 1 && progress >= end - 0.16) {
+          opacity = 1;
+          yShift = 0;
+        } else if (local < 0.22) {
+          const t = Math.max(0, Math.min(1, local / 0.22));
+          const ease = 1 - Math.pow(1 - t, 3);
+          opacity = ease;
+          yShift = (1 - ease) * 34;
+          clipTop = (1 - ease) * 28;
+        } else if (local > 0.78) {
+          const t = Math.max(0, Math.min(1, (1 - local) / 0.22));
+          const ease = 1 - Math.pow(1 - t, 3);
+          opacity = ease;
+          yShift = -(1 - ease) * 30;
+          clipBottom = (1 - ease) * 24;
+        } else {
+          opacity = 1;
+          yShift = (0.5 - local) * 14;
+        }
+      }
+
+      act.style.opacity = opacity.toFixed(3);
+      act.style.visibility = opacity < 0.01 ? 'hidden' : 'visible';
+      act.style.transform = `translate3d(0, ${yShift.toFixed(1)}px, 0)`;
+      act.style.clipPath = `inset(${clipTop.toFixed(1)}% 0 ${clipBottom.toFixed(1)}% 0)`;
+
+      const bgNum = storyBgNums[idx];
+      if (bgNum) {
+        const driftX = (0.5 - Math.max(0, Math.min(1, local))) * 56;
+        bgNum.style.transform = `translate3d(${driftX.toFixed(1)}px, -50%, 0)`;
+      }
     });
   };
 
@@ -192,8 +268,8 @@ export function initScrollChoreography(opts: ScrollChoreographyOptions): ScrollC
       a.classList.toggle('is-active', a.dataset.navLink === activeId);
     });
 
-    // Walkthrough Zoom Z-corridor
-    updateWalkthrough(smoothScroll);
+    // Architectural Story Stage curtain & parallax
+    updateStoryStage(smoothScroll);
 
     // Kinetic Rows bidirectional velocity marquee
     if (row1 && row2 && !paused) {
